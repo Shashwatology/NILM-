@@ -1,0 +1,7 @@
+{
+    "expected_rows": 240,
+    "actual_rows": 3,
+    "missing_rows": 237,
+    "duplicate_rows": 0,
+    "invalid_rows": 0
+}

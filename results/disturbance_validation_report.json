@@ -1,0 +1,25 @@
+{
+  "phase": "O",
+  "title": "Disturbance Injector Validation Report",
+  "status": "PASS",
+  "tests_executed": 13,
+  "tests_passed": 13,
+  "tests_failed": 0,
+  "components_validated": [
+    "PV Injector (rho scaling, non-negative bounds, TEST FIXTURE enforcement)",
+    "EV Injector (CC model, energy integral, determinism, TEST FIXTURE enforcement)",
+    "Voltage Injector (230V nominal, absolute scaling verification, 1-minute 6s-rate transient dip)",
+    "ZIP Model (Strict sum=1 validation, Kettle/Fridge coefficients, V0=230)",
+    "Compose Module (Delta accounting, target/aggregate reconstruction, severity indexing)",
+    "Manifest/Dataloader logic (Augmentation leakage isolation)"
+  ],
+  "delta_accounting_verification": {
+    "P_expected": "(P_target_disturbed - P_target_clean) + P_EV - P_PV",
+    "P_actual": "P_agg_disturbed - P_agg_clean",
+    "match": true,
+    "tolerance": "rtol=1e-3, atol=1e-1"
+  },
+  "randomness_verification": {
+    "reproducible_under_seed": true
+  }
+}

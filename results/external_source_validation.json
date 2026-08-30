@@ -1,0 +1,31 @@
+{
+  "PV": {
+    "source_verified": "UK Power Networks PV Solar Panel Energy Generation",
+    "files_used": ["PV Data.zip", "PV Data - csv files only.zip", "EXPORT OneMinData - Customer Endpoints.csv"],
+    "field_used": "P_GEN",
+    "units": "kW",
+    "resolution": "1 minute",
+    "date_range": "2013-07-27 to 2014-11-19 (extracted based on target_timestamps)",
+    "missingness": "Preserved as NaN in source; linearly interpolated during temporal reconstruction",
+    "number_of_observations": "Variable (dynamically sliced by length)",
+    "profile_selection_method": "Top Substation and SerialNo based on observation counts; randomly selected contiguous time window interpolated linearly."
+  },
+  "EV": {
+    "source_verified": "Low Carbon London EV Load Profiles",
+    "files_used": ["EV_Load_Profiles.zip", "EV Residential trials.zip", "dynamically selected .csv trace"],
+    "fields_used": ["Active Power Total (Watts)"],
+    "units": "kW (Multiplied by 1000 to convert to W. Proof: Active Power (3.170) * 1/6 hr = 0.5283, matching Import Wh (0.529))",
+    "resolution": "10 minutes",
+    "date_range": "2013 to 2014 (extracted based on target_timestamps)",
+    "missingness": "Forward-filled up to 3 intervals (30 mins), then imputed to 0.0",
+    "number_of_traces": 70,
+    "event_extraction_method": "Dynamically selects trace with peak power > 0.1 kW (100W threshold), selects a random window overlapping an active event, applies forward-fill interpolation to preserve step loads, and scales to specified EV level."
+  },
+  "Temporal Alignment": {
+    "PV": "Linear interpolation from 1-minute to target 6-second timestamps (modelling choice for temporal reconstruction)",
+    "EV": "Forward-fill (zero-order hold) interpolation from 10-minute to target 6-second timestamps to preserve step changes (modelling choice for temporal reconstruction)"
+  },
+  "Safety Checks": {
+    "Synthetic Protection": "Enforced source_type checks in both PV and EV readers."
+  }
+}

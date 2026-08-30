@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Large data
+*.npy
+*.npz
+*.zip
+*.tar
+*.tar.gz
+*.dat
+
+# Model checkpoints
+checkpoints/*.pt
+*.pth
+
+# Logs / temporary output
+*.log
+.system_generated/
+*.tmp
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

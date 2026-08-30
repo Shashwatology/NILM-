@@ -1,0 +1,45 @@
+{
+    "audit": {
+        "rows": 480,
+        "missing": 0,
+        "duplicates": 0,
+        "invalid": 0,
+        "conditions": 8,
+        "seeds": 3,
+        "realisations": 10
+    },
+    "additivity": {
+        "PV+EV": {
+            "expected": -0.07453598354933445,
+            "observed": -0.07401174770559706,
+            "interaction_effect": 0.0005242358437373973
+        },
+        "PV+V": {
+            "expected": -0.059934938457251764,
+            "observed": -0.060205165021369994,
+            "interaction_effect": -0.0002702265641182297
+        },
+        "EV+V": {
+            "expected": -0.03639384005494918,
+            "observed": -0.036180939987133134,
+            "interaction_effect": 0.00021290006781604642
+        },
+        "PV+EV+V": {
+            "expected": -0.0854323810307677,
+            "observed": -0.08495180779572314,
+            "interaction_effect": 0.0004805732350445513
+        }
+    },
+    "generalisation": {
+        "clean": {
+            "seen": 0.8747023078933033,
+            "unseen": 0.8322229880235393,
+            "gap": -0.04247931986976394
+        },
+        "augmented": {
+            "seen": 0.8169477877330675,
+            "unseen": 0.7928673039588723,
+            "gap": -0.02408048377419525
+        }
+    }
+}

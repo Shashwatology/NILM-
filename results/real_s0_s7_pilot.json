@@ -1,0 +1,107 @@
+{
+  "pilot_timestamp_range": [
+    "2012-11-10 07:49:48",
+    "2012-11-10 09:49:48"
+  ],
+  "length_samples": 1201,
+  "length_seconds": 7206,
+  "PV": {
+    "source_identifier": "Substation:Suffolk Road",
+    "source_field": "P_GEN",
+    "source_unit": "kW",
+    "converted_unit": "W",
+    "min": 152.0,
+    "max": 498.0,
+    "mean": 358.84388009991676,
+    "pv_non_negative_verified": true,
+    "missing_values_imputed": "Preserved as NaN in source; linearly interpolated during temporal reconstruction",
+    "temporal_alignment": "linear_interpolation_to_6s (modelling choice for temporal reconstruction)"
+  },
+  "EV": {
+    "source_identifier": "212175481",
+    "source_unit": "Watts (converted from kW in source)",
+    "converted_unit": "W",
+    "threshold": "EXPERIMENTAL-EVENT-SEGMENTATION RULE: > 0.1 kW",
+    "number_of_events": 1,
+    "event_durations_sec": [
+      6612
+    ],
+    "mean_active_power": 2823.6426999266323,
+    "temporal_alignment": "forward_fill_to_6s (modelling choice for temporal reconstruction)"
+  },
+  "Voltage": {
+    "V0": 230.0,
+    "levels_verified": {
+      "Sev1": 195.5,
+      "Sev2": 161.0,
+      "Sev3": 115.0
+    },
+    "duration_samples": 10
+  },
+  "ZIP": {
+    "Fridge_coefs": [
+      1.19,
+      -0.26,
+      0.07
+    ],
+    "Fridge_sum": 1.0,
+    "Kettle_coefs": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "Kettle_sum": 1.0
+  },
+  "Aggregate_Accounting": {
+    "S0": {
+      "max_diff": 0.0,
+      "p_agg_d_mean": 291.4454621149043,
+      "delta_actual_sum": 0.0,
+      "delta_expected_sum": 0.0
+    },
+    "S1": {
+      "max_diff": 1.7053025658242404e-13,
+      "p_agg_d_mean": -67.39841798501249,
+      "delta_actual_sum": -430971.5,
+      "delta_expected_sum": -430971.5
+    },
+    "S2": {
+      "max_diff": 4.547473508864641e-13,
+      "p_agg_d_mean": 2882.33160309671,
+      "delta_actual_sum": 3111654.255319149,
+      "delta_expected_sum": 3111654.2553191483
+    },
+    "S3": {
+      "max_diff": 8.193445921733655e-14,
+      "p_agg_d_mean": 291.443151540383,
+      "delta_actual_sum": -2.774999999999693,
+      "delta_expected_sum": -2.775000000000001
+    },
+    "S4": {
+      "max_diff": 9.094947017729282e-13,
+      "p_agg_d_mean": 2523.4877229967933,
+      "delta_actual_sum": 2680682.755319149,
+      "delta_expected_sum": 2680682.755319149
+    },
+    "S5": {
+      "max_diff": 1.7053025658242404e-13,
+      "p_agg_d_mean": -67.40072855953372,
+      "delta_actual_sum": -430974.275,
+      "delta_expected_sum": -430974.275
+    },
+    "S6": {
+      "max_diff": 4.547473508864641e-13,
+      "p_agg_d_mean": 2882.329292522189,
+      "delta_actual_sum": 3111651.480319149,
+      "delta_expected_sum": 3111651.480319149
+    },
+    "S7": {
+      "max_diff": 9.094947017729282e-13,
+      "p_agg_d_mean": 2523.485412422272,
+      "delta_actual_sum": 2680679.980319149,
+      "delta_expected_sum": 2680679.980319149
+    }
+  },
+  "Residual": "Verified invariant across all conditions (Target substitution only).",
+  "Reproducibility": "Verified identically reproducible with fixed seed."
+}

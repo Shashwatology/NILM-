@@ -1,0 +1,90 @@
+{
+    "S0_audit": {
+        "physical_s0_datasets_expected": 1,
+        "logical_s0_evaluations": 30,
+        "unique_s0_f1_values": 6,
+        "clean_evaluation_rows": 240,
+        "clean_canonical_rows": 213
+    },
+    "additivity_f1": [
+        {
+            "Metric": "f1",
+            "Combination": "PV+EV",
+            "Expected": 0.0746350343186154,
+            "Observed": 0.07406127309023747,
+            "Interaction": -0.0005737612283779336
+        },
+        {
+            "Metric": "f1",
+            "Combination": "PV+Voltage",
+            "Expected": 0.06003398922653258,
+            "Observed": 0.0602546904060105,
+            "Interaction": 0.00022070117947792234
+        },
+        {
+            "Metric": "f1",
+            "Combination": "EV+Voltage",
+            "Expected": 0.03649289082423013,
+            "Observed": 0.036230465371773546,
+            "Interaction": -0.0002624254524565828
+        },
+        {
+            "Metric": "f1",
+            "Combination": "PV+EV+Voltage",
+            "Expected": 0.08558095718468905,
+            "Observed": 0.08500133318036363,
+            "Interaction": -0.0005796240043254297
+        }
+    ],
+    "interactions_f1": [
+        {
+            "Metric": "f1",
+            "Interaction": "PVxEV",
+            "Cell_Mean_Contrast": -0.0005737612283779336,
+            "Model_Coefficient": -0.0005737612283776781,
+            "SE": 0.00034614876051105713,
+            "CI_Lower": -0.0012522003322725304,
+            "CI_Upper": 0.00010467787551717434,
+            "P_Value_Raw": 0.09740695731940228,
+            "P_Value_FDR": 0.11688834878328273,
+            "Significant_FDR": false
+        },
+        {
+            "Metric": "f1",
+            "Interaction": "PVxV",
+            "Cell_Mean_Contrast": 0.00022070117947792234,
+            "Model_Coefficient": 0.00022070117947801363,
+            "SE": 0.0002204072525825826,
+            "CI_Lower": -0.00021128909751527112,
+            "CI_Upper": 0.0006526914564712984,
+            "P_Value_Raw": 0.3166655719055178,
+            "P_Value_FDR": 0.3454533511696558,
+            "Significant_FDR": false
+        },
+        {
+            "Metric": "f1",
+            "Interaction": "EVxV",
+            "Cell_Mean_Contrast": -0.0002624254524565828,
+            "Model_Coefficient": -0.00026242545245577195,
+            "SE": 5.684111653583547e-05,
+            "CI_Lower": -0.00037383199370705363,
+            "CI_Upper": -0.0001510189112044903,
+            "P_Value_Raw": 3.896567555886155e-06,
+            "P_Value_FDR": 1.558627022354462e-05,
+            "Significant_FDR": true
+        },
+        {
+            "Metric": "f1",
+            "Interaction": "PVxEVxV",
+            "Cell_Mean_Contrast": 3.586149703116437e-05,
+            "Model_Coefficient": 3.5861497031196705e-05,
+            "SE": 4.182902873800039e-05,
+            "CI_Lower": -4.612189280357497e-05,
+            "CI_Upper": 0.00011784488686596838,
+            "P_Value_Raw": 0.3912596825504706,
+            "P_Value_FDR": 0.3912596825504706,
+            "Significant_FDR": false
+        }
+    ],
+    "disk_free_gb": 4.63
+}

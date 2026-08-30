@@ -1,0 +1,18 @@
+disturbance,parameter,value,unit,severity_index,status,source,source_verified,notes
+PV,penetration_level,"0.25, 0.50, 1.00",ratio,"1, 2, 3",EXPERIMENTAL-DESIGN-CHOICE,User Protocol,Yes,Controlled severity scaling
+PV,pv_profile_source,UK Power Networks PV Solar Panel Energy Generation,-,ALL,SOURCE-VERIFIED,London Datastore,Yes,Domestic premises with PV
+PV,pv_scaling_convention,rho * P_PV_ref(t),kW,ALL,EXPERIMENTAL-DESIGN-CHOICE,User Protocol,Yes,Reference profile normalized to standard capacity
+PV,net_load_metering,Allow negative net load,-,ALL,EXPERIMENTAL-DESIGN-CHOICE,User Protocol,Yes,Represents net export
+EV,charging_power,"3.3, 7.4, 7.4x2",kW,"1, 2, 3",EXPERIMENTAL-DESIGN-CHOICE,Domestic charging literature,Yes,Controlled scenario (not necessarily directly observed)
+EV,arrival_time_distribution,Empirical (Low Carbon London),time,ALL,DATASET-DEPENDENT,Low Carbon London EV Load Profiles,Yes,Extracted from event start times
+EV,session_energy_distribution,Empirical (Low Carbon London),kWh,ALL,DATASET-DEPENDENT,Low Carbon London EV Load Profiles,Yes,Extracted from session energy records
+Voltage,deviation_model_definition,Transient voltage dips,-,ALL,SOURCE-VERIFIED,BS EN 50160,Yes,Phenomenon supported by EN 50160 dip framework
+Voltage,severity_levels,"0.85, 0.70, 0.50",V/V0,"1, 2, 3",EXPERIMENTAL-DESIGN-CHOICE,User Protocol,Yes,Controlled severity; NOT mandated by EN 50160
+Voltage,event_duration,1,minutes,ALL,EXPERIMENTAL-DESIGN-CHOICE,User Protocol,Yes,Controlled choice within EN 50160 framework
+Voltage,event_frequency,1 per day,-,ALL,EXPERIMENTAL-DESIGN-CHOICE,User Protocol,Yes,Controlled isolated event
+Voltage,kettle_alpha_z,1.0,-,ALL,EXPERIMENTAL-DESIGN-CHOICE,User Protocol,Yes,Idealized resistive load assumption
+Voltage,kettle_alpha_i,0.0,-,ALL,EXPERIMENTAL-DESIGN-CHOICE,User Protocol,Yes,Idealized resistive load assumption
+Voltage,kettle_alpha_p,0.0,-,ALL,EXPERIMENTAL-DESIGN-CHOICE,User Protocol,Yes,Idealized resistive load assumption
+Voltage,fridge_alpha_z,1.19,-,ALL,SOURCE-VERIFIED,Chassin et al. (2008) GridLAB-D,Yes,Literature-derived refrigerator parameter
+Voltage,fridge_alpha_i,-0.26,-,ALL,SOURCE-VERIFIED,Chassin et al. (2008) GridLAB-D,Yes,Literature-derived refrigerator parameter
+Voltage,fridge_alpha_p,0.07,-,ALL,SOURCE-VERIFIED,Chassin et al. (2008) GridLAB-D,Yes,Literature-derived refrigerator parameter

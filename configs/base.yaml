@@ -1,0 +1,64 @@
+dataset:
+  name: "UK-DALE"
+  dataset_path: "ukdale/"
+  # PROTOCOL-FIXED
+  appliance: "fridge" # Note: when changing appliance to kettle, use on_threshold: 2000
+  sampling_interval: 6  # 6 seconds
+
+model:
+  name: "Seq2Point"
+  window_length: 599
+
+training:
+  batch_size: 128
+  mixed_precision: true
+  num_workers: 0 # Windows compatibility
+  
+  # MODEL-TUNING: final learning rate and epoch budget
+  learning_rate: "MODEL-TUNING: final learning rate"
+  epochs: "MODEL-TUNING: final epoch budget"
+  
+  # PROTOCOL-FIXED
+  seed: 42
+  
+  # DATASET-DEPENDENT: to be fixed/recorded after inspecting the dataset
+  train_split: "DATASET-DEPENDENT: train_split"
+  validation_split: "DATASET-DEPENDENT: validation_split"
+  test_split: "DATASET-DEPENDENT: test_split"
+  normalization: "DATASET-DEPENDENT: normalization parameters"
+
+disturbances:
+  pv:
+    active: false
+    severity_levels:
+      low: 0.25
+      moderate: 0.50
+      high: 1.00
+  ev:
+    active: false
+    severity_levels:
+      low: "3.3 kW"
+      moderate: "7.4 kW"
+      high: "7.4 kW x 2 sessions/day"
+  voltage:
+    active: false
+    # SOURCE-VERIFICATION-REQUIRED: exact voltage severity parameters
+    severity_levels: "SOURCE-VERIFICATION-REQUIRED: verified voltage severity parameters"
+
+severity:
+  levels:
+    - clean
+    - low
+    - moderate
+    - high
+
+experiment:
+  training_modes:
+    - clean
+    - augmented
+  preprocessing:
+    - none
+    - dwt
+    - smoothing
+  seeds: [1, 2, 3]
+  disturbance_realisations: [1, 2, 3]

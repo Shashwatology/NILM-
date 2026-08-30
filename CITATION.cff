@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software or its findings, please cite it as below."
+authors:
+  - family-names: "Placeholder"
+    given-names: "Placeholder"
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+title: "Factorial Evaluation of NILM under Grid-Edge Disturbances"
+version: 1.0.0
+date-released: 2026-08-31
+url: "https://github.com/placeholder/nilm-grid-edge-factorial"
+abstract: "This repository contains the code and reproducible protocols for evaluating the additive compounding of grid-edge disturbances (PV, EV, Voltage) on Sequence-to-Point Non-Intrusive Load Monitoring algorithms."

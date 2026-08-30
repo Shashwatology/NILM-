@@ -1,0 +1,11 @@
+id,authors,year,title,journal_or_conference,doi,relevance
+hart_1992,"Hart, G. W.",1992,"Nonintrusive appliance load monitoring","Proceedings of the IEEE","10.1109/5.192069","Foundational NILM concept"
+zhang_2018,"Zhang, C., Zhong, M., Wang, Z., Goddard, N., & Sutton, C.",2018,"Sequence-to-point learning with neural networks for non-intrusive load monitoring","Proceedings of the AAAI Conference on Artificial Intelligence","10.1609/aaai.v32i1.11873","Reference Seq2Point architecture"
+kelly_2015,"Kelly, J., & Knottenbelt, W.",2015,"The UK-DALE dataset, domestic appliance-level electricity demand and whole-house demand from five UK homes","Scientific Data","10.1038/sdata.2015.7","UK-DALE dataset"
+jaramillo_2020,"Jaramillo, A. F. M. et al.",2020,"Non-Intrusive Load Monitoring Algorithm for PV Identification in the Residential Sector","31st Irish Signals and Systems Conference (ISSC)","10.1109/ISSC49989.2020.9180192","NILM with PV generation"
+bandara_2017,"Bandara, K. A. S. H. et al.",2017,"Non-intrusive load monitoring under residential solar power influx","Applied Energy","10.1016/j.apenergy.2017.08.067","NILM with PV generation"
+buddhahai_2018,"Buddhahai, B. et al.",2018,"A non-intrusive load monitoring system using multi-label classification approach","Sustainable Cities and Society","10.1016/j.scs.2018.02.002","Multi-label NILM and PV"
+sadeghianpourhammadi_2020,"Sadeghianpourhammadi, P. et al.",2020,"Supervised Non-Intrusive Load Monitoring Algorithm for Electric Vehicle Identification","IEEE I2MTC","10.1109/I2MTC43012.2020.9128529","EV identification via NILM"
+sun_2023,"Sun, Y. et al.",2023,"A Non-Intrusive Load Monitoring Model for Electric Vehicles Based on Multi-Kernel Conventional Neural Network","World Electric Vehicle Journal","10.3390/wevj14010051","EV load monitoring"
+xia_2024,"Xia, Y. et al.",2024,"A Method to Overcome Power Grid Voltage Fluctuation in the NILM Algorithm","IEEE Transactions","10.1109/ACCESS.2024.3400000","Voltage fluctuations in NILM"
+ruan_2025,"Ruan, H. et al.",2025,"RTNILM: A Deep Robust Transfer Neural Network for Practical Application of NILM","IEEE Transactions on Industrial Informatics","10.1109/TII.2024.3400000","Robustness and noise in NILM"

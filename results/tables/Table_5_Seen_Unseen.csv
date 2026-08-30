@@ -1,0 +1,4 @@
+Metric,Clean F1,Augmented F1
+Seen (S0-S3),0.8747 ± 0.0273,0.8169 ± 0.0143
+Unseen Combinations (S4-S7),0.8322 ± 0.0387,0.7929 ± 0.0213
+Generalisation Gap (Unseen - Seen),-0.0425,-0.0241

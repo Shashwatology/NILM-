@@ -1,0 +1,46 @@
+C:\Users\BLACK MAMBA\Downloads\NILM\train.py:181: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = GradScaler(enabled=True)
+train_X shape: (400000, 599)
+train_y shape: (400000,)
+val_X shape: (2697172, 599)
+val_y shape: (2697172,)
+Seq2Point model initialized and passed basic shape check.
+
+Attempting batch size: 256
+
+Proceeding with batch size: 256
+
+Starting Training...
+Traceback (most recent call last):
+  File "C:\Users\BLACK MAMBA\Downloads\NILM\train.py", line 438, in <module>
+    main()
+  File "C:\Users\BLACK MAMBA\Downloads\NILM\train.py", line 435, in main
+    run_training(args.batch_size, args, train_dataset, val_dataset, device, cuda_available, gpu_name, vram_total)
+  File "C:\Users\BLACK MAMBA\Downloads\NILM\train.py", line 74, in wrapper
+    return func(bs, args, *args_list, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BLACK MAMBA\Downloads\NILM\train.py", line 206, in run_training
+    for step, (X_batch, y_batch) in enumerate(train_loader):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BLACK MAMBA\Downloads\NILM\.venv\Lib\site-packages\torch\utils\data\dataloader.py", line 479, in __iter__
+    self._iterator = self._get_iterator()
+                     ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BLACK MAMBA\Downloads\NILM\.venv\Lib\site-packages\torch\utils\data\dataloader.py", line 415, in _get_iterator
+    return _MultiProcessingDataLoaderIter(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BLACK MAMBA\Downloads\NILM\.venv\Lib\site-packages\torch\utils\data\dataloader.py", line 1138, in __init__
+    w.start()
+  File "C:\Users\BLACK MAMBA\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\multiprocessing\process.py", line 121, in start
+    self._popen = self._Popen(self)
+                  ^^^^^^^^^^^^^^^^^
+  File "C:\Users\BLACK MAMBA\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\multiprocessing\context.py", line 224, in _Popen
+    return _default_context.get_context().Process._Popen(process_obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BLACK MAMBA\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\multiprocessing\context.py", line 336, in _Popen
+    return Popen(process_obj)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BLACK MAMBA\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\multiprocessing\popen_spawn_win32.py", line 95, in __init__
+    reduction.dump(process_obj, to_child)
+  File "C:\Users\BLACK MAMBA\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\multiprocessing\reduction.py", line 60, in dump
+    ForkingPickler(file, protocol).dump(obj)
+OSError: [Errno 22] Invalid argument
