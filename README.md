@@ -1,65 +1,195 @@
 # Factorial Evaluation of NILM under Grid-Edge Disturbances
 
-This repository contains the source code, experimental protocols, statistical analysis, and manuscript for our study on the robustness of Non-Intrusive Load Monitoring (NILM) algorithms under compounding grid-edge disturbances.
+**Research Question:** "Do grid-edge PV, EV, and voltage disturbances compound in NILM?"
 
-## Research Question
-**Do grid-edge PV, EV, and voltage disturbances compound in NILM?**
-The proliferation of distributed energy resources introduces unprecedented complexity to the electrical grid. This research investigates whether simultaneous grid-edge disturbances trigger catastrophic, super-additive algorithmic collapse in Sequence-to-Point neural networks, or whether they compound additively.
+**Study Snapshot:**
+- **Dataset**: UK-DALE House 1
+- **Focus**: Fridge primary factorial experiment (Kettle as clean-reference)
+- **Model**: Seq2Point CNN (30,708,249 parameters)
+- **Resolution**: 6-second temporal grid, 599-point input window
+- **Scale**: 3 model seeds × 10 disturbance realisations
+- **Design**: Full $S_0-S_7$ factorial design
 
-## Project Overview
-This study utilizes a rigorous full-factorial evaluation framework to assess the robustness of energy disaggregation models under complex, overlapping residential power anomalies. We evaluated 3 model seeds across 10 empirical disturbance realisations.
+---
 
-## Dataset Sources and Availability
-*Note: Raw datasets and generated large arrays are not included in this repository. Users must obtain them from the original data providers and comply with their respective access and licensing conditions.*
+## 📊 Experimental Design
 
-1. **UK-DALE**: Source for clean residential aggregate and sub-metered appliance power signatures (House 1).
-2. **UK Power Networks PV**: Source for empirical residential solar photovoltaic (PV) generation profiles.
-3. **Low Carbon London EV**: Source for real-world electric vehicle (EV) charging profiles.
+```mermaid
+graph TD
+    S0["S0 (Clean Baseline)"]
+    
+    subgraph Single Disturbances
+        S1["S1 (PV)"]
+        S2["S2 (EV)"]
+        S3["S3 (Voltage)"]
+    end
+    
+    subgraph "Pairwise Interactions (Unseen)"
+        S4["S4 (PV + EV)"]
+        S5["S5 (PV + Voltage)"]
+        S6["S6 (EV + Voltage)"]
+    end
+    
+    subgraph "Three-way Interaction (Unseen)"
+        S7["S7 (PV + EV + Voltage)"]
+    end
 
-Please refer to `PROTOCOL.md` and the data preparation scripts for acquisition and pre-processing instructions.
+    S0 --> S1
+    S0 --> S2
+    S0 --> S3
+    
+    S1 --> S4
+    S2 --> S4
+    S1 --> S5
+    S3 --> S5
+    S2 --> S6
+    S3 --> S6
+    
+    S4 --> S7
+    S5 --> S7
+    S6 --> S7
 
-## Experimental Design
-We utilize a full factorial design isolating three primary grid-edge disturbances (PV, EV, Voltage):
-- **$S_0$**: Clean (Undisturbed Baseline)
-- **$S_1$**: PV Integration
-- **$S_2$**: EV Charging
-- **$S_3$**: Severe Voltage Dips
-- **$S_4$**: PV + EV
-- **$S_5$**: PV + Voltage
-- **$S_6$**: EV + Voltage
-- **$S_7$**: PV + EV + Voltage
+    style S4 fill:#f9d0c4,stroke:#333,stroke-width:2px
+    style S5 fill:#f9d0c4,stroke:#333,stroke-width:2px
+    style S6 fill:#f9d0c4,stroke:#333,stroke-width:2px
+    style S7 fill:#f9d0c4,stroke:#333,stroke-width:2px
+```
 
-### Fridge Factorial Experiment
-The primary target appliance for this study is the residential fridge. The experimental matrix consists of 10 empirically sourced disturbance realisations per condition ($S_1-S_7$), alongside the canonical deduplicated $S_0$ baseline, across 3 independent model training seeds (seeds 1-3) and disturbance assignment seeds (seeds 42-51).
+*Note: In the Augmented Training protocol, $S_4-S_7$ (marked in red) are strictly held out as unseen combinations of disturbance factors to test zero-shot compounding generalisation.*
 
-### Neural Architecture and Training Protocol
-- **Architecture**: Sequence-to-Point (Seq2Point) Convolutional Neural Network.
-- **Training Budget**: 400,000 windows per model.
-- **Protocol 1 (Clean Training)**: Trained exclusively on $S_0$, evaluated zero-shot on $S_0-S_7$.
-- **Protocol 2 (Augmented Training)**: Trained on $S_0 + S_1 + S_2 + S_3$, evaluated zero-shot on the unseen combinations $S_4-S_7$.
+---
 
-### Evaluation Metrics
-Model performance is quantified using:
-- **F1 Score** (Primary disaggregation accuracy)
-- **Mean Absolute Error (MAE)** (Reconstruction fidelity)
-- **Energy Accuracy** (Total consumption tracking)
+## 🔬 Methodology
 
-## Reproducibility and Usage
+- **Dataset**: UK-DALE House 1
+- **Preprocessing**: 6-second temporal grid, 599-point sliding window, chronological train/validation/test split, training-only normalization.
+- **PV Disturbance**: Real UK Power Networks source (P_GEN field, kW → W), 1-minute to 6-second linear reconstruction. Severities $\rho$ = 0.25, 0.50, 1.00.
+- **EV Disturbance**: Real Low Carbon London source, 10-minute resolution, event segmentation >0.1 kW, controlled 3.3, 7.4, 14.8 kW scenarios (zero-order hold).
+- **Voltage Disturbance**: Nominal 230 V, transient dips (0.85 / 0.70 / 0.50 pu), 1-minute duration.
+- **ZIP Load Parameters**: 
+  - Fridge: 1.19, -0.26, 0.07
+  - Kettle: 1.0, 0.0, 0.0
+- **Model Architecture**: Seq2Point, 599-point input, 5 convolutional layers, fully connected layers, 30,708,249 trainable parameters.
+- **Augmentation Budget**: $S_0+S_1+S_2+S_3$, 400,000 total windows (100,000 per condition). $S_4-S_7$ excluded from training.
 
-### How to Run the Analysis
-1. Clone this repository and install dependencies using `pip install -r requirements.txt`.
-2. Ensure you have obtained and pre-processed the raw datasets (detailed in `PROTOCOL.md`).
-3. Execute `scripts/run_fridge_clean_evals.py` to regenerate the evaluations.
-4. Execute `scripts/analyze_phase_s_audited.py` to reproduce the formal statistical models.
+---
 
-### How to Reproduce Reported Figures/Tables
-- All canonical metrics are stored in `results/results.csv`.
-- Run `src/analysis/tables.py` and `src/analysis/figures.py` to regenerate the manuscript artifacts.
+## 📈 Key Results
 
-## Results Summary and Statistical Analysis
-1. **Hierarchy of Disturbance**: Unregulated PV integration poses the most severe individual threat to disaggregation accuracy, followed by EV charging, and then voltage dips.
-2. **Additive Nature**: Simultaneous grid-edge disturbances compound additively rather than multiplicatively. The estimated interaction between concurrent PV generation and EV charging was practically negligible ($I = -0.0006$).
-3. **Mitigation**: Training models on isolated, single-factor disturbances ($S_1-S_3$) is sufficient to halve the generalisation penalty when deploying against unseen, concurrent multi-factor scenarios ($S_4-S_7$).
+### Clean Fridge Baseline
+The baseline $S_0$ disaggregation performance is:
+**F1 Score: 0.8961 ± 0.0084**
 
-## Limitations
-This study utilized high-fidelity, empirically sourced disturbance profiles and a physically parameterized ZIP load model; however, the structural parameters (such as EV charging levels and voltage dip depths) were intentionally discrete to maintain a rigorous factorial design. Future work should investigate whether this additive degradation holds continuously across a fully stochastic Monte Carlo simulation of grid penetrations.
+### Individual Disturbance Degradation
+When introducing isolated disturbances to the clean model, the performance degradation ($D_c = F_1(S_0) - F_1(c)$) is:
+- **PV ($S_1$)**: $D_{S1} = 0.0490$
+- **EV ($S_2$)**: $D_{S2} = 0.0255$
+- **Voltage ($S_3$)**: $D_{S3} = 0.0109$
+
+### Factorial Interactions (Compounding Additivity)
+Do the disturbances trigger catastrophic algorithmic collapse when combined? Our mixed-effects analysis demonstrates they behave **additively**:
+
+| Interaction | Expected Degradation | Observed Degradation | Interaction Effect ($I$) |
+| :--- | :--- | :--- | :--- |
+| **PV × EV** | -0.0745 | -0.0740 | +0.0005 |
+| **PV × Voltage** | -0.0599 | -0.0602 | -0.0003 |
+| **EV × Voltage** | -0.0364 | -0.0362 | +0.0002 |
+| **PV × EV × Voltage** | -0.0854 | -0.0850 | +0.0005 |
+
+*Note: Interaction effects are practically negligible, confirming that grid-edge disturbances compound additively rather than multiplicatively.*
+
+### Augmentation Generalisation
+Training models on isolated disturbances ($S_1-S_3$) significantly reduces the generalisation gap when deployed against unseen combinations ($S_4-S_7$).
+
+- **Clean Seen ($S_0-S_3$)**: 0.8747
+- **Clean Unseen ($S_4-S_7$)**: 0.8322
+- **Clean Gap**: **-0.0425**
+
+- **Augmented Seen ($S_0-S_3$)**: 0.8169
+- **Augmented Unseen ($S_4-S_7$)**: 0.7929
+- **Augmented Gap**: **-0.0241** (Gap reduced by ~43%)
+
+---
+
+## 🖼️ Results and Figures
+
+![Clean Degradation](figures/final/1_clean_degradation_audited.png)
+*Figure 1: F1 score degradation of clean-trained models exposed to single and combined grid-edge disturbances.*
+
+![Main Effects](figures/final/2_main_effects_audited.png)
+*Figure 2: Marginal main effects of PV, EV, and Voltage disturbances.*
+
+![Interaction Effects](figures/final/3_interaction_effects_audited.png)
+*Figure 3: Interaction effects showing the observed additivity of concurrent disturbances.*
+
+![Clean vs Augmented](figures/final/5_clean_vs_augmented_audited.png)
+*Figure 4: Generalisation gap closure via single-factor augmented training.*
+
+![ANR vs F1](figures/final/8_anr_vs_f1.png)
+*Figure 5: Relationship between Additive Noise Ratio (ANR) and model F1 performance.*
+
+---
+
+## 🗄️ Results Tables
+For raw evaluation data, please refer to the following canonical audited tables:
+- [Table 1: Clean Baseline Performance](results/tables/Table_2_Clean_Baseline.csv)
+- [Table 2: Additivity / Interaction Results](results/tables/Table_3_Additivity.csv)
+- [Table 3: Factorial Mixed-Effects](results/tables/Table_3_Factorial_Effects.csv)
+- [Table 4: Clean vs Augmented Summary](results/tables/Table_4_Clean_vs_Augmented.csv)
+
+---
+
+## 📄 Manuscript
+The complete findings, discussion, and literature context are documented in the final manuscript.
+- [Final Manuscript (Markdown)](docs/manuscript_final.md)
+- [Final Manuscript (HTML/PDF Source)](docs/manuscript_final.html)
+
+---
+
+## 🔄 Reproducibility
+- **Model Seeds**: 1, 2, 3
+- **Disturbance Assignment Seeds**: 42-51
+- **Disturbance Realisations**: 0-9
+
+*Note: The undisturbed $S_0$ baseline is physically stored once as the canonical `S0_real_0` dataset, as the clean UK-DALE aggregate is identical across all noise realisations. The 10 logical $S_0$ evaluations in the results matrix represent repeated paired samples against this canonical baseline, not 10 separate physical datasets.*
+
+---
+
+## 📂 Data Availability
+**Raw datasets are NOT included in this repository due to size, access, and licensing constraints.**
+This repository contains the code, experimental configurations, tests, generated metadata, canonical result matrices, and the final manuscript. 
+
+To reproduce the study from scratch, you must obtain the following external datasets from their original sources:
+1. UK-DALE (House 1)
+2. UK Power Networks LCNF (PV generation)
+3. Low Carbon London (EV charging)
+
+---
+
+## 🏗️ Repository Structure
+- `configs/`: Pipeline configuration files.
+- `docs/`: Manuscript drafts, QA pilot reports, and methodology documentation.
+- `figures/`: Diagnostic and final publication-quality figures.
+- `manuscript/`: LaTeX structures for the final paper package.
+- `references/`: BibTeX files and literature verification.
+- `results/`: **Canonical audited CSV and JSON outputs**. No raw arrays are stored here.
+- `scripts/`: Executable runners, analysis, and data-pipeline scripts.
+- `src/`: Core Python modules (training, disturbances, utilities).
+- `tests/`: PyTest verification suite.
+
+---
+
+## ⚠️ Research Limitations
+- The primary full factorial experiment is focused solely on the residential fridge, while the kettle serves only as a clean-reference validation.
+- Disturbance severities (e.g., PV ratios, EV charging limits) are intentionally discretized to maintain the factorial grid.
+- Voltage events are modeled purely as controlled transient dips.
+- Specific generalisation conclusions are strictly bounded to the evaluated Seq2Point architecture and the UK-DALE dataset domain.
+- The upsampling and reconstruction of 10-minute/1-minute external profiles into the 6-second NILM resolution relies on zero-order hold and linear interpolation modelling choices.
+
+---
+
+## 📜 Citation and License
+**Version**: `v1.0.0-research-complete`
+**Commit**: `ceab72d`
+
+This source code is licensed under the MIT License (see `LICENSE`), which applies exclusively to the code artifact, not the third-party empirical datasets. Please review `CITATION.cff` for attributing this research.
