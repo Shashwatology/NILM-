@@ -13,10 +13,12 @@ def test_results_logger(tmp_path):
     # Invalid column
     valid_data = {
         "appliance": "fridge", "condition": "S1", "pv_level": 0.25, "ev_level": "none",
-        "voltage_level": "none", "severity_index": "low", "seed": 1, 
+        "voltage_level": "none", "severity_index": "low", "seed": 1,
         "disturbance_realisation": 1, "training_mode": "clean", "preprocessing": "none",
         "on_threshold": 10.0, "on_state_prevalence": 0.5, "f1": 0.9, "mae": 10.5,
-        "energy_accuracy": 0.95, "anr": 0.1, "runtime_seconds": 300
+        "energy_accuracy": 0.95, "anr": 0.1,
+        "training_runtime_seconds": 300.0, "evaluation_runtime_seconds": 12.0,
+        "total_pipeline_runtime_seconds": 312.0,
     }
     
     invalid_data = valid_data.copy()

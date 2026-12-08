@@ -1,0 +1,33 @@
+name: NILM Verification CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies (CPU)
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pandas scipy matplotlib seaborn statsmodels tabulate pytest
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Run unit tests
+        run: |
+          PYTHONPATH=. python -m pytest tests/ -v
+
+      - name: Run synthetic S0-S7 factorial dry-run
+        run: |
+          PYTHONPATH=. python -m src.experiments.synthetic_dry_run

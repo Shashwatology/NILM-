@@ -121,7 +121,9 @@ class RealLowCarbonLondonEVReader:
         rand_start = base_time - pd.Timedelta(seconds=np.random.randint(0, int(ev_duration_sec)))
         
         # Constrain to valid ranges in the FIRST tile
-        rand_start = max(df.index.min(), min(rand_start, df.index.max() - pd.Timedelta(hours=1)))
+        slack = pd.Timedelta(hours=1) if ev_duration_sec > 3600 else pd.Timedelta(seconds=duration_sec)
+        latest_start = max(df.index.min(), df.index.max() - slack)
+        rand_start = max(df.index.min(), min(rand_start, latest_start))
         rand_end = rand_start + pd.Timedelta(seconds=duration_sec)
         
         ev_slice = df_tiled.loc[rand_start:rand_end].copy()

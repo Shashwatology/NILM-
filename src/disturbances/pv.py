@@ -123,7 +123,9 @@ class RealUKPowerNetworksPVReader:
         df_tiled = df_tiled[~df_tiled.index.duplicated(keep='first')]
         
         # Now pick a random start within the FIRST tile
-        valid_starts = df.index[df.index <= df.index.max() - pd.Timedelta(hours=1)] # Just ensure some slack
+        valid_starts = df.index[df.index <= df.index.max() - pd.Timedelta(hours=1)]  # Just ensure some slack
+        if len(valid_starts) == 0:
+            valid_starts = df.index[:max(1, len(df.index) - 1)]
         rand_start = valid_starts[np.random.randint(0, len(valid_starts))]
         rand_end = rand_start + pd.Timedelta(seconds=duration_sec)
         
