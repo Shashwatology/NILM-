@@ -10,10 +10,10 @@ import evaluate
 
 def test_s0_resolves_to_real_0():
     with patch('sys.argv', ['evaluate.py', '--checkpoint', 'dummy.pt', '--on-threshold', '50', '--condition', 'S0', '--disturbance-realisation', '9', '--training-mode', 'augmented', '--data-dir', 'data/disturbed']):
-        with patch('os.path.exists') as mock_exists, \
+        with patch('evaluate.os.path.exists') as mock_exists, \
              patch('torch.load'), \
              patch('torch.cuda.is_available', return_value=False), \
-             patch('builtins.open'), \
+             patch('evaluate.open', create=True), \
              patch('json.load', return_value={'y_mean': 0, 'y_std': 1}), \
              patch('evaluate.NILMDataset'), \
              patch('evaluate.DataLoader', return_value=[(torch.zeros((2, 599)), torch.zeros(2))]), \
@@ -47,10 +47,10 @@ def test_s0_resolves_to_real_0():
 
 def test_s1_resolves_to_requested():
     with patch('sys.argv', ['evaluate.py', '--checkpoint', 'dummy.pt', '--on-threshold', '50', '--condition', 'S1', '--disturbance-realisation', '1', '--training-mode', 'augmented', '--data-dir', 'data/disturbed']):
-        with patch('os.path.exists', return_value=True), \
+        with patch('evaluate.os.path.exists', return_value=True), \
              patch('torch.load'), \
              patch('torch.cuda.is_available', return_value=False), \
-             patch('builtins.open'), \
+             patch('evaluate.open', create=True), \
              patch('json.load', return_value={'y_mean': 0, 'y_std': 1}), \
              patch('evaluate.NILMDataset'), \
              patch('evaluate.DataLoader', return_value=[(torch.zeros((2, 599)), torch.zeros(2))]), \
@@ -80,10 +80,10 @@ def test_s1_resolves_to_requested():
 
 def test_missing_disturbed_dataset_stops():
     with patch('sys.argv', ['evaluate.py', '--checkpoint', 'dummy.pt', '--on-threshold', '50', '--condition', 'S1', '--disturbance-realisation', '9', '--training-mode', 'augmented', '--data-dir', 'data/disturbed']):
-        with patch('os.path.exists', return_value=True), \
+        with patch('evaluate.os.path.exists', return_value=True), \
              patch('torch.load'), \
              patch('torch.cuda.is_available', return_value=False), \
-             patch('builtins.open'), \
+             patch('evaluate.open', create=True), \
              patch('json.load', return_value={'y_mean': 0, 'y_std': 1}):
             
             def mock_exists_method(self):
