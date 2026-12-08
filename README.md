@@ -1,5 +1,10 @@
 # Factorial Evaluation of NILM under Grid-Edge Disturbances
 
+[![NILM Verification CI](https://github.com/Shashwatology/NILM-/actions/workflows/ci.yml/badge.svg)](https://github.com/Shashwatology/NILM-/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-Seq2Point-EE4C2C.svg?logo=pytorch&logoColor=white)](https://pytorch.org/)
+
 **Research Question:** "Do grid-edge PV, EV, and voltage disturbances compound in NILM?"
 
 **Study Snapshot:**
@@ -146,7 +151,41 @@ The complete findings, discussion, and literature context are documented in the 
 
 ---
 
-## 🔄 Reproducibility
+## 🔄 Reproducibility & Quickstart
+
+### Installation
+
+```bash
+git clone https://github.com/Shashwatology/NILM-.git
+cd NILM-
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+```
+
+Install dependencies (choose CUDA 12.1 or CPU-only PyTorch):
+
+```bash
+# Option A: Full pinned CUDA 12.1 environment
+pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu121
+
+# Option B: Lightweight CPU verification environment
+pip install numpy pandas scipy matplotlib seaborn statsmodels tabulate pytest
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+```
+
+### Run Tests & Synthetic $S_0\text{–}S_7$ Dry Run (No External Data Required)
+
+Verify the disturbance injectors (PV, EV, Voltage), ZIP load models, residual-power conservation, augmentation isolation, and dataloader contracts:
+
+```bash
+# Run full pytest suite
+PYTHONPATH=. python -m pytest tests/ -v
+
+# Run synthetic S0-S7 factorial dry run
+PYTHONPATH=. python -m src.experiments.synthetic_dry_run
+```
+
+### Experimental Seeds & Canonical Baseline
 - **Model Seeds**: 1, 2, 3
 - **Disturbance Assignment Seeds**: 42-51
 - **Disturbance Realisations**: 0-9
@@ -192,4 +231,6 @@ To reproduce the study from scratch, you must obtain the following external data
 **Version**: `v1.0.0-research-complete`
 **Commit**: `ceab72d`
 
-This source code is licensed under the MIT License (see `LICENSE`), which applies exclusively to the code artifact, not the third-party empirical datasets. Please review `CITATION.cff` for attributing this research.
+This source code is licensed under the MIT License (see [`LICENSE`](LICENSE)).
+
+**Disclaimer Regarding Third-Party Datasets:** The MIT license applies exclusively to the source code and original artifacts contained in this repository. It does not apply to external third-party empirical datasets (UK-DALE, UK Power Networks LCNF, Low Carbon London), which users must obtain independently and use in accordance with their original licenses. Please review [`CITATION.cff`](CITATION.cff) for citing this work.
